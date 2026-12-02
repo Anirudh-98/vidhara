@@ -7,6 +7,9 @@ import { FaqSection } from '../components/FaqSection'
 
 gsap.registerPlugin(ScrollTrigger)
 
+const MAP_LINK = 'https://maps.app.goo.gl/ECgJNUKy2mejHze79'
+const MAP_EMBED = 'https://www.google.com/maps?q=F93W%2BPH6+Madhapur,+Hyderabad,+Telangana+500081&z=17&output=embed'
+
 export function Contact() {
   const [formData, setFormData] = useState({
     name: '',
@@ -82,9 +85,9 @@ export function Contact() {
                   </div>
                   <div>
                     <h3 className="font-bold text-[#350c32] text-[16px]">Headquarters</h3>
-                    <p className="text-[14px] text-[#674965] mt-1 leading-relaxed">
-                      Vidhara<br />Hyderabad, India
-                    </p>
+                    <a href={MAP_LINK} target="_blank" rel="noopener noreferrer" className="text-[14px] text-[#674965] hover:text-[#350c32] mt-1 block leading-relaxed">
+                      Palkala’s Residency, Road No. 40,<br />Survey of India Colony, Madhapur,<br />Hyderabad, Telangana 500081
+                    </a>
                   </div>
                 </div>
 
@@ -272,7 +275,41 @@ export function Contact() {
         </div>
       </section>
 
-      {/* 3. FAQ INTEGRATION */}
+      {/* 3. LOCATION MAP */}
+      <section className="pb-20 lg:pb-28 px-5 sm:px-8 lg:px-12 bg-white text-[#350c32]">
+        <div className="max-w-[1240px] mx-auto reveal">
+          <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-8">
+            <div>
+              <span className="font-mono text-[14px] sm:text-[16px] tracking-[0.12em] uppercase font-bold text-[#674965] block mb-3">
+                VISIT US
+              </span>
+              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#350c32]">
+                Find us in Madhapur.
+              </h2>
+            </div>
+            <a
+              href={MAP_LINK}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 self-start sm:self-auto px-5 py-3 rounded-full bg-[#350c32] text-white text-[14px] font-semibold hover:bg-[#674965] transition-colors"
+            >
+              <MapPin size={16} /> Get directions
+            </a>
+          </div>
+          <div className="rounded-[28px] sm:rounded-[36px] overflow-hidden border border-[#cbc2cc]/40 shadow-[0_8px_32px_rgba(116,70,111,0.08)] h-[360px] sm:h-[460px]">
+            <iframe
+              title="Vidhara office location on Google Maps"
+              src={MAP_EMBED}
+              className="w-full h-full border-0"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* 4. FAQ INTEGRATION */}
       <FaqSection />
     </>
   )
